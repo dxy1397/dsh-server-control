@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH 服务器",
+    "description": "在设置中管理当前 DSH 服务：一键重启 dsh web 应用进程（重启前确认；进行中的生成、任务与终端会中断，会话记录保留；服务恢复后页面原地更新）。按运行环境自动选择重启方式：systemd（按 Restart 策略让 systemd 拉起）、容器/PID 1、pm2/supervisord，或独立助手。也可开关固定登录 Token：默认关闭，开启时会修改已安装的 DSH 认证插件（自动备份，可在页面恢复原文件），状态对整个 DSH_HOME 生效，需重启一次生效。入口：设置 → DSH 服务器。仅用于 Web profile，DSH Desktop 不支持重启。"
+  }
+}
