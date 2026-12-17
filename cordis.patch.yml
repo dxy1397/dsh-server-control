@@ -1,0 +1,18 @@
+- insert:
+    - id: dsh-server-control
+      name: dsh-server-control
+      config:
+        # auto | helper | exit-0 | exit-1 | systemd | systemctl
+        strategy: auto
+        # how long the old process waits for the detached helper to acknowledge
+        ackTimeoutMs: 2500
+        # how long the helper waits for the old listener to release the port
+        waitMs: 20000
+        # how long the replacement must stay alive before the helper reports success
+        startupMs: 2500
+        # upper bound for the page to wait for the service to come back
+        pollTimeoutMs: 90000
+        # helper log size before it is truncated
+        logMaxBytes: 1048576
+        # cache lifetime for systemd unit/policy detection
+        systemdCacheMs: 30000
