@@ -1,0 +1,61 @@
+{
+  "name": "dsh-server-control",
+  "version": "1.0.0",
+  "description": "DSH settings page plugin: restart the dsh web service safely and pin its login token (opt-in).",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "restart",
+    "systemd",
+    "token"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dxy1397/dsh-server-control.git"
+  },
+  "homepage": "https://github.com/dxy1397/dsh-server-control#readme",
+  "bugs": {
+    "url": "https://github.com/dxy1397/dsh-server-control/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.3.0-rc.2"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check lib/restart-helper.mjs",
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
