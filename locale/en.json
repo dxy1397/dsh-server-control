@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH server",
+    "description": "Manage the running DSH service from Settings: restart the dsh web app process after a confirmation (in-progress generations, tasks and terminals are interrupted, session history is kept, and the page updates in place when the service is back). The restart method is chosen from the environment: systemd (the unit's Restart policy brings it back), container/PID 1, pm2/supervisord, or a detached helper. A pinned login token can be toggled on: it is off by default; enabling it patches the installed DSH authentication plugin (backed up, restorable from the page), applies to the whole DSH_HOME, and takes effect after one restart. Open Settings → DSH server. Web profile only; DSH Desktop restart is not supported."
+  }
+}
